@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row justify-content-center mt-5">
+    <div class="col-md-4">
+        <div class="card shadow">
+            <div class="card-header bg-primary text-white text-center">
+                <h5 class="mb-0">Iniciar Sesión</h5>
+            </div>
+            <div class="card-body">
+                {% with messages = get_flashed_messages(with_categories=true) %}
+                    {% if messages %}{% for category, message in messages %}<div class="alert alert-{{ category }} small">{{ message }}</div>{% endfor %}{% endif %}
+                {% endwith %}
+                <form method="POST">
+                    {{ form.hidden_tag() }}
+                    <div class="mb-3">{{ form.registro_universitario.label(class="form-label") }}{% if form.registro_universitario.errors %}{{ form.registro_universitario(class="form-control is-invalid") }}{% for error in form.registro_universitario.errors %}<div class="invalid-feedback">{{ error }}</div>{% endfor %}{% else %}{{ form.registro_universitario(class="form-control") }}{% endif %}</div>
+                    <div class="mb-3">{{ form.contrasena.label(class="form-label") }}{% if form.contrasena.errors %}{{ form.contrasena(class="form-control is-invalid") }}{% for error in form.contrasena.errors %}<div class="invalid-feedback">{{ error }}</div>{% endfor %}{% else %}{{ form.contrasena(class="form-control") }}{% endif %}</div>
+                    <div class="d-grid">{{ form.submit(class="btn btn-primary") }}</div>
+                </form>
+            </div>
+            <div class="card-footer text-center bg-light"><small>¿No tienes cuenta? <a href="{{ url_for('auth.registro') }}">Regístrate</a></small></div>
+        </div>
+    </div>
+</div>
+{% endblock %}

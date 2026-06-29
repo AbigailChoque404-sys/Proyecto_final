@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card shadow-sm">
+            <div class="card-header bg-success text-white"><h5>Publicar Nuevo Curso / Taller</h5></div>
+            <div class="card-body">
+                <form method="POST">
+                    <div class="mb-3"><label class="form-label">Título</label><input type="text" name="titulo" class="form-control" required></div>
+                    <div class="row mb-3">
+                        <div class="col"><label class="form-label">Tipo</label><select name="tipo" class="form-select"><option value="Taller">Taller</option><option value="Seminario">Seminario</option><option value="Curso">Curso</option></select></div>
+                        <div class="col"><label class="form-label">Fecha y Hora</label><input type="datetime-local" name="fecha_evento" class="form-control" required></div>
+                    </div>
+                    <div class="row mb-3">
+                        <div class="col"><label class="form-label">Costo (BS)</label><input type="number" name="costo" min="0" step="0.1" class="form-control" required></div>
+                        <div class="col"><label class="form-label">Cupos Totales</label><input type="number" name="cupos_maximos" min="1" class="form-control" required></div>
+                    </div>
+                    <div class="mb-3"><label class="form-label">Descripción</label><textarea name="descripcion" class="form-control" rows="3" required></textarea></div>
+                    <div class="d-flex justify-content-end gap-2"><a href="{{ url_for('eventos.lista') }}" class="btn btn-light">Cancelar</a><button type="submit" class="btn btn-success">Publicar</button></div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

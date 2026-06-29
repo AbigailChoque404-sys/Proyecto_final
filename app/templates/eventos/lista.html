@@ -1,0 +1,76 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h3>Cartelera de Eventos Universitarios</h3>
+        <p class="text-muted mb-0">Pre-inscríbete y asegura tu espacio.</p>
+    </div>
+    {% if current_user.role == 'admin' or current_user.rol == 'admin' %}
+        <a href="{{ url_for('eventos.crear') }}" class="btn btn-success">
+            <i class="fas fa-plus"></i> Crear Evento
+        </a>
+    {% endif %}
+</div>
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+        {% for category, message in messages %}
+            <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+                {{ message }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+        {% endfor %}
+    {% endif %}
+{% endwith %}
+
+<div class="row">
+    {% if not eventos %}
+        <div class="col-12 text-center my-5">
+            <h5 class="text-muted">No hay cursos o talleres publicados en este momento.</h5>
+        </div>
+    {% endif %}
+
+    {% for evento in eventos %}
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body">
+                    <span class="badge bg-secondary mb-2">{{ evento.tipo }}</span>
+                    <h5 class="card-title fw-bold">{{ evento.titulo }}</h5>
+                    <p class="text-muted small">{{ evento.descripcion }}</p>
+                    <hr>
+                    <div class="small">
+                        <p class="mb-1">
+                            <i class="far fa-calendar-alt"></i> <b>Fecha:</b> {{ evento.fecha_evento.strftime('%d/%m/%Y %H:%M') }}
+                        </p>
+                        <p class="mb-0">
+                            <i class="fas fa-users"></i> <b>Cupos Disponibles:</b> {{ evento.cupos_disponibles }} / {{ evento.cupos_maximos }}
+                        </p>
+                    </div>
+
+                    {% if current_user.role == 'admin' or current_user.rol == 'admin' %}
+                        <div class="mt-3 pt-2 border-top text-center">
+                            <a href="{{ url_for('inscripciones.historial_curso', evento_id=evento.id) }}" class="btn btn-outline-dark btn-sm w-100">
+                                <i class="fas fa-list-ol"></i> Ver Alumnos e Historial
+                            </a>
+                        </div>
+                    {% endif %}
+                </div>
+                
+                <div class="card-footer bg-white d-flex justify-content-between align-items-center">
+                    <span class="text-success fw-bold h5 mb-0">{{ evento.costo }} BS</span>
+                    
+                    {% if evento.id in inscritos %}
+                        <span class="badge bg-info text-dark p-2">Pre-Inscrito</span>
+                    {% elif evento.cupos_disponibles <= 0 %}
+                        <button class="btn btn-secondary btn-sm" disabled>Agotado</button>
+                    {% else %}
+                        <form method="POST" action="{{ url_for('inscripciones.inscribir', evento_id=evento.id) }}">
+                            <button type="submit" class="btn btn-primary btn-sm">Inscribirse</button>
+                        </form>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    {% endfor %}
+</div>
+{% endblock %}

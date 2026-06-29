@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row justify-content-center mt-4">
+    <div class="col-md-5">
+        <div class="card border-secondary shadow-sm text-center">
+            <div class="card-body">
+                <h5 class="fw-bold mb-1">CENTRO DE ESTUDIANTES</h5>
+                <p class="text-muted small mb-3">Comprobante de Pre-Inscripción</p>
+                <div class="bg-light py-3 my-3 rounded">
+                    <h2 class="text-primary fw-bold mb-0" style="letter-spacing: 2px;">{{ inscripcion.codigo_recibo }}</h2>
+                    <small class="text-muted">Muestra este código en ventanilla</small>
+                </div>
+                <div class="text-start px-3 mb-4 small">
+                    <p class="mb-1"><b>Estudiante:</b> {{ inscripcion.estudiante.nombre_completo }}</p>
+                    <p class="mb-1"><b>R.U.:</b> {{ inscripcion.estudiante.registro_universitario }}</p>
+                    <p class="mb-1"><b>Curso/Taller:</b> {{ inscripcion.evento.titulo }}</p>
+                    <p class="mb-1"><b>Costo:</b> {{ inscripcion.evento.costo }} BS</p>
+                    <p class="mb-0"><b>Estado:</b> <span class="badge {% if inscripcion.estado_pago == 'Pendiente' %}bg-warning text-dark{% else %}bg-success{% endif %}">{{ inscripcion.estado_pago }}</span></p>
+                </div>
+                <div class="d-grid gap-2 no-print">
+                    <button onclick="window.print()" class="btn btn-outline-secondary btn-sm"><i class="fas fa-print"></i> Imprimir o Guardar PDF</button>
+                    <a href="{{ url_for('eventos.lista') }}" class="btn btn-link btn-sm text-decoration-none">Volver a la cartelera</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

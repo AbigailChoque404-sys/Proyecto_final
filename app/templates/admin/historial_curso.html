@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card shadow-sm mt-3">
+    <div class="card-header bg-dark text-white d-flex justify-content-between align-items-center">
+        <div>
+            <h5 class="mb-0">Historial de Alumnos: {{ curso.titulo }}</h5>
+            <small class="text-info">{{ curso.tipo }} — Inversión: {{ curso.costo }} BS</small>
+        </div>
+        <a href="{{ url_for('inscripciones.historial_curso', evento_id=curso.id, export='pdf') }}" target="_blank" class="btn btn-danger btn-sm">
+            <i class="fas fa-file-pdf"></i> Descargar Lista PDF
+        </a>
+    </div>
+    <div class="card-body p-0">
+        <table class="table table-striped table-hover mb-0">
+            <thead class="table-light">
+                <tr>
+                    <th>Nro.</th>
+                    <th>Registro Universitario</th>
+                    <th>Nombre Completo</th>
+                    <th>Correo Electrónico</th>
+                    <th>Código Recibo</th>
+                    <th>Estado de Pago</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% if not inscritos %}
+                    <tr><td colspan="6" class="text-center py-4 text-muted">No hay alumnos preinscritos en este curso todavía.</td></tr>
+                {% endif %}
+                {% for alumno in inscritos %}
+                    <tr>
+                        <td>{{ loop.index }}</td>
+                        <td class="fw-bold">{{ alumno.estudiante.registro_universitario }}</td>
+                        <td>{{ alumno.estudiante.nombre_completo }}</td>
+                        <td>{{ alumno.estudiante.correo }}</td>
+                        <td><code>{{ alumno.codigo_recibo }}</code></td>
+                        <td>
+                            {% if alumno.estado_pago == 'Pendiente' %}
+                                <span class="badge bg-warning text-dark">Pendiente</span>
+                            {% else %}
+                                <span class="badge bg-success">Confirmado / Pagado</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    <div class="card-footer bg-white">
+        <a href="{{ url_for('eventos.lista') }}" class="btn btn-secondary btn-sm">Volver a la cartelera</a>
+    </div>
+</div>
+{% endblock %}

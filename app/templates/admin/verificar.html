@@ -1,0 +1,111 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row">
+    <div class="col-md-4 mb-4">
+        <div class="card shadow-sm mb-3">
+            <div class="card-header bg-dark text-white"><h5><i class="fas fa-search"></i> Buscar Recibo</h5></div>
+            <div class="card-body">
+                <form method="POST">
+                    <div class="mb-3">
+                        <input type="text" name="codigo_recibo" class="form-control text-center text-uppercase fw-bold" placeholder="EJ: A1B2C3D4" required autocomplete="off">
+                    </div>
+                    <div class="d-grid">
+                        <button type="submit" class="btn btn-primary"><i class="fas fa-search"></i> Verificar Código</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}{% for category, message in messages %}<div class="alert alert-{{ category }}">{{ message }}</div>{% endfor %}{% endif %}
+        {% endwith %}
+
+        {% if inscripcion %}
+            <div class="card border-primary shadow-sm">
+                <div class="card-header bg-primary text-white">
+                    <h6 class="mb-0">Resultado: {{ inscripcion.codigo_recibo }}</h6>
+                </div>
+                <div class="card-body">
+                    <p class="mb-1"><b>Estudiante:</b> {{ inscripcion.estudiante.nombre_completo }}</p>
+                    <p class="mb-1"><b>R.U.:</b> {{ inscripcion.estudiante.registro_universitario }}</p>
+                    <p class="mb-3"><b>Curso:</b> {{ inscripcion.evento.titulo }}</p>
+                    
+                    <div class="p-2 bg-light rounded text-center">
+                        <span class="d-block small text-muted">Monto:</span>
+                        <h4 class="text-success fw-bold mb-2">{{ inscripcion.evento.costo }} BS</h4>
+                        
+                        {% if inscripcion.estado_pago == 'Pendiente' %}
+                            <form method="POST" action="{{ url_for('inscripciones.confirmar_pago', inscripcion_id=inscripcion.id) }}">
+                                <button type="submit" class="btn btn-success w-100 fw-bold">Confirmar Cobro</button>
+                            </form>
+                        {% else %}
+                            <span class="badge bg-success p-2 w-100"><i class="fas fa-check"></i> YA ESTÁ PAGADO</span>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        {% endif %}
+    </div>
+
+    <div class="col-md-8">
+        <div class="card shadow-sm">
+            <div class="card-header bg-secondary text-white d-flex justify-content-between align-items-center">
+                <h5 class="mb-0"><i class="fas fa-list"></i> Control General de Pre-Inscritos</h5>
+                <span class="badge bg-light text-dark">{{ todas_las_inscripciones|length }} Registros</span>
+            </div>
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-hover table-striped mb-0 align-middle">
+                        <thead class="table-dark">
+                            <tr>
+                                <th>Código</th>
+                                <th>Estudiante (R.U.)</th>
+                                <th>Curso / Evento</th>
+                                <th>Costo</th>
+                                <th>Estado</th>
+                                <th>Acción</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% if not todas_las_inscripciones %}
+                                <tr>
+                                    <td colspan="6" class="text-center py-4 text-muted">No hay solicitudes de inscripción registradas en la web.</td>
+                                </tr>
+                            {% endif %}
+                            {% for ins in todas_las_inscripciones %}
+                                <tr>
+                                    <td class="fw-bold text-primary">{{ ins.codigo_recibo }}</td>
+                                    <td>
+                                        {{ ins.estudiante.nombre_completo }}
+                                        <small class="text-muted d-block">R.U. {{ ins.estudiante.registro_universitario }}</small>
+                                    </td>
+                                    <td>{{ ins.evento.titulo }}</td>
+                                    <td class="fw-bold text-success">{{ ins.evento.costo }} BS</td>
+                                    <td>
+                                        {% if ins.estado_pago == 'Pendiente' %}
+                                            <span class="badge bg-warning text-dark">Pendiente</span>
+                                        {% else %}
+                                            <span class="badge bg-success">Pagado</span>
+                                        {% endif %}
+                                    </td>
+                                    <td>
+                                        {% if ins.estado_pago == 'Pendiente' %}
+                                            <form method="POST" action="{{ url_for('inscripciones.confirmar_pago', inscripcion_id=ins.id) }}" class="d-inline">
+                                                <button type="submit" class="btn btn-success btn-sm" title="Cobrar e Inscribir">
+                                                    <i class="fas fa-dollar-sign"></i> Cobrar
+                                                </button>
+                                            </form>
+                                        {% else %}
+                                            <button class="btn btn-sm btn-light text-muted" disabled><i class="fas fa-check"></i> Listo</button>
+                                        {% endif %}
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

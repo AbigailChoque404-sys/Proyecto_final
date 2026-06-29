@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-5">
+        <div class="card shadow">
+            <div class="card-header bg-dark text-white text-center"><h5 class="mb-0">Registro de Estudiante</h5></div>
+            <div class="card-body">
+                <form method="POST">
+                    {{ form.hidden_tag() }}
+                    <div class="mb-2">{{ form.registro_universitario.label(class="form-label small") }}{% if form.registro_universitario.errors %}{{ form.registro_universitario(class="form-control is-invalid") }}{% for error in form.registro_universitario.errors %}<div class="invalid-feedback">{{ error }}</div>{% endfor %}{% else %}{{ form.registro_universitario(class="form-control") }}{% endif %}</div>
+                    <div class="mb-2">{{ form.nombre_completo.label(class="form-label small") }}{% if form.nombre_completo.errors %}{{ form.nombre_completo(class="form-control is-invalid") }}{% for error in form.nombre_completo.errors %}<div class="invalid-feedback">{{ error }}</div>{% endfor %}{% else %}{{ form.nombre_completo(class="form-control") }}{% endif %}</div>
+                    <div class="mb-2">{{ form.correo.label(class="form-label small") }}{% if form.correo.errors %}{{ form.correo(class="form-control is-invalid") }}{% for error in form.correo.errors %}<div class="invalid-feedback">{{ error }}</div>{% endfor %}{% else %}{{ form.correo(class="form-control") }}{% endif %}</div>
+                    <div class="mb-2">{{ form.contrasena.label(class="form-label small") }}{% if form.contrasena.errors %}{{ form.contrasena(class="form-control is-invalid") }}{% for error in form.contrasena.errors %}<div class="invalid-feedback">{{ error }}</div>{% endfor %}{% else %}{{ form.contrasena(class="form-control") }}{% endif %}</div>
+                    <div class="mb-3">{{ form.confirmar_contrasena.label(class="form-label small") }}{% if form.confirmar_contrasena.errors %}{{ form.confirmar_contrasena(class="form-control is-invalid") }}{% for error in form.confirmar_contrasena.errors %}<div class="invalid-feedback">{{ error }}</div>{% endfor %}{% else %}{{ form.confirmar_contrasena(class="form-control") }}{% endif %}</div>
+                    <div class="d-grid">{{ form.submit(class="btn btn-success") }}</div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
